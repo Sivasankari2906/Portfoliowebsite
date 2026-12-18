@@ -3,8 +3,8 @@ var d=document,root=d.documentElement,$=function(s,c){return(c||d).querySelector
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* theme */
 var tb=$('#theme-btn'),meta=$('meta[name=theme-color]');
-function isLight(){var t=root.dataset.theme;return t?t==='light':matchMedia('(prefers-color-scheme: light)').matches}
-function paint(){var l=isLight();tb.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme');if(meta)meta.content=l?'#f6f8fc':'#0b1020'}
+function isLight(){var t=root.dataset.theme;return t?t==='light':true}
+function paint(){var l=isLight();tb.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme');if(meta)meta.content=l?'#fdfbf7':'#14110f'}
 tb.addEventListener('click',function(){var t=isLight()?'dark':'light';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}paint()});paint();
 /* mobile menu */
 var mb=$('#menu-btn'),nav=$('#nav');
